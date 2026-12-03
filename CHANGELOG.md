@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.1.3 — 2026-12-03 — Maintenance
+
+- Mise à jour des dépendances du serveur : `fastapi` 0.165 et `uvicorn` 0.55 ; le Dockerfile n'ignore plus les échecs de construction (PR #10). Aucune nouvelle fonctionnalité.
+- Server dependency maintenance: `fastapi` 0.165 and `uvicorn` 0.55; the Dockerfile no longer ignores build failures (PR #10). No new features.
+
 ## 1.1.2 — 2026-11-08 — Sécurité / Security
 
 - Limite le nombre d'identités actives du classement à 5 000 et refuse temporairement les nouvelles au-delà, pour protéger le serveur contre l'épuisement mémoire.
