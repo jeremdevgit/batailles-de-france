@@ -89,7 +89,12 @@
   function afficherReglage(doc, trad, stockage) {
     const l = doc.createElement("label");
     l.setAttribute("data-maj-reglage", "");
-    l.style.cssText = "display:block;text-align:center;padding:10px;font:12px/1.4 system-ui,sans-serif;opacity:.7";
+    // Le corps de la page ne défile pas (overflow:hidden) : un élément ajouté en fin de page serait invisible. On le fixe donc
+    // discrètement dans un coin de la fenêtre.
+    l.style.cssText = "position:fixed;left:6px;bottom:6px;z-index:2147482999;display:flex;align-items:center;gap:4px;max-width:min(60vw,360px);" +
+      "padding:3px 8px;border-radius:8px;background:rgba(20,20,30,.82);color:#fff;font:11px/1.3 system-ui,sans-serif;opacity:.55;cursor:pointer";
+    l.addEventListener("mouseenter", () => { l.style.opacity = "1"; });
+    l.addEventListener("mouseleave", () => { l.style.opacity = ".55"; });
     const c = doc.createElement("input");
     c.type = "checkbox";
     c.checked = reglageActif(stockage);

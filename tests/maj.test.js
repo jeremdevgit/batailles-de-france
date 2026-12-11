@@ -78,6 +78,18 @@ test("lancement : bandeau affiché seulement si plus récent, actif et en ligne"
   assert.strictEqual(await cas({ version: "2.2.0" }), 0);
 });
 
+test("réglage visible : fixé dans la fenêtre (le corps ne défile pas), jamais dans le flux de la page", () => {
+  const d = faux();
+  const l = M.afficherReglage(d, trad, stock(null));
+  assert.match(l.style.cssText, /position:fixed/);
+  assert.match(l.style.cssText, /bottom:\d+px/);
+  assert.match(l.style.cssText, /left:\d+px/);
+  assert.doesNotMatch(l.style.cssText, /display:none|visibility:hidden|pointer-events:none/);
+  assert.ok(Number(/z-index:(\d+)/.exec(l.style.cssText)[1]) > 1000);
+  assert.strictEqual(l.children[0].type, "checkbox");
+  l.children[0].checked = false; // l'écouteur enregistre le choix
+});
+
 test("réglage : actif par défaut, désactivé par « 0 », enregistré", () => {
   assert.strictEqual(M.reglageActif(stock(null)), true);
   assert.strictEqual(M.reglageActif(stock("1")), true);

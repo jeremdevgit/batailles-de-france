@@ -12,6 +12,7 @@ de mise à jour (maj.js, désactivable par l'utilisateur).
 """
 import base64
 import hashlib
+import os
 import pathlib
 import re
 from verifier_ressources import ressources_non_integrees
@@ -34,10 +35,16 @@ def data_uri(chemin: pathlib.Path, mime: str) -> str:
 
 
 def version_courante() -> str:
-    """Numéro de la dernière version publiée au CHANGELOG (la section « Non publié » est ignorée)."""
+    """Numéro de la dernière version publiée au CHANGELOG (la section « Non publié » est ignorée).
+
+    Lors d'une release, la variable d'environnement VERSION porte le numéro demandé : on échoue s'il diffère du
+    premier titre du CHANGELOG, pour ne jamais embarquer un numéro faux dans le fichier hors ligne."""
     m = re.search(r"^## (\d+\.\d+\.\d+) ", (RACINE / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
     if not m:
         raise SystemExit("CHANGELOG.md : aucune version trouvée")
+    demandee = os.environ.get("VERSION", "").strip()
+    if demandee and demandee != m.group(1):
+        raise SystemExit(f"VERSION={demandee} diffère du premier titre du CHANGELOG ({m.group(1)})")
     return m.group(1)
 
 

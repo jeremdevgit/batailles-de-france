@@ -23,5 +23,11 @@ class OfflineBuild(unittest.TestCase):
         self.assertRegex(html, r'const VERSION_APP = "\d+\.\d+\.\d+";')
         self.assertNotIn("@@VERSION@@", html)
 
+    def test_version_demandee_differente_du_changelog(self):
+        import os, pathlib, subprocess, sys
+        racine = pathlib.Path(__file__).resolve().parent.parent
+        r = subprocess.run([sys.executable, "construire.py"], cwd=racine, capture_output=True, env={**os.environ, "VERSION": "0.0.1"})
+        self.assertNotEqual(r.returncode, 0)
+
 if __name__ == '__main__':
     unittest.main()
