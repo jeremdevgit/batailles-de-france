@@ -1,6 +1,6 @@
 # Historique des versions
 
-## Non publié
+## 1.2.0 — 2026-12-11 — Avis de mise à jour
 
 - **Avis de mise à jour du fichier hors ligne** (`maj.js`). À l'ouverture, si l'on est en ligne et si le réglage « Rechercher les mises à jour automatiquement » (en bas de page, activé par défaut, enregistré dans le navigateur) est actif, une requête vers `api.github.com/repos/jeremdevgit/batailles-de-france/releases/latest` ; si la version publiée est plus récente, un bandeau avec un lien vers la release. Rien n'est remplacé automatiquement, aucune donnée n'est envoyée, la réponse est validée et affichée en texte brut. Seule la CSP du fichier hors ligne ajoute `https://api.github.com` à `connect-src`. Textes en 8 langues, tests de comparaison de versions et d'affichage. La version en ligne, servie par le serveur du jeu, est toujours à jour au rechargement : elle ne change pas.
 - Dernière installation manuelle : les fichiers hors ligne déjà téléchargés ne contiennent pas ce système.
