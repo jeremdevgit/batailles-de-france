@@ -2,6 +2,10 @@
 // Traductions de Batailles de France (zh) : le texte français sert de clé (voir langue.js).
 // Pour corriger une traduction, il suffit de modifier ce fichier.
 window.TEXTES = Object.assign(window.TEXTES || {}, { zh: {
+  "Version {v} disponible": "新版本 {v} 可用",
+  "Télécharger la nouvelle version": "下载新版本",
+  "Plus tard": "稍后",
+  "Rechercher les mises à jour automatiquement (contacte GitHub)": "自动检查更新（会连接 GitHub）",
   "(chantier)": "（施工中）",
   "(ennemi)": "（敌方）",
   "(max)": "（满级）",

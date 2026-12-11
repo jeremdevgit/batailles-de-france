@@ -64,6 +64,7 @@ Sans Docker : `pip install -r requirements.txt`, puis depuis `app/`, `uvicorn ma
 
 - **Ni compte, ni donnée personnelle** : un jeton aléatoire par navigateur ; seule une empreinte apparaît au classement.
 - Limites côté serveur sur la taille et le débit des messages, les connexions, les parties, les joueurs et les écritures au classement ; SQL paramétré ; CSP stricte et en-têtes de sécurité ; le texte des autres joueurs est neutralisé.
+- **Fichier hors ligne** : à l'ouverture, si vous êtes en ligne, il interroge GitHub (`api.github.com`) pour connaître la dernière version publiée et affiche un bandeau avec un lien si elle est plus récente. Aucune donnée vous concernant n'est envoyée, rien ne se remplace tout seul, et la case « Rechercher les mises à jour automatiquement » en bas de page le désactive. La version en ligne ne contacte aucun tiers.
 - Image Docker durcie (sans privilèges, lecture seule, sans capacités), polices incluses.
 - Par conception, le classement se fie aux résultats envoyés par les navigateurs (contrôlés pour leur vraisemblance) et l'hôte fait foi en ligne.
 

@@ -64,6 +64,7 @@ Without Docker: `pip install -r requirements.txt`, then from `app/` run `uvicorn
 
 - **No account, no personal data**: a random token per browser; only a hash appears on the leaderboard.
 - Server limits on message size, rate, connections, games, players and leaderboard writes; parameterized SQL; strict CSP and security headers; text from other players is neutralized.
+- **Offline file**: when opened while online, it asks GitHub (`api.github.com`) for the latest published version and shows a banner with a link if it is newer. No data about you is sent, nothing replaces itself, and the "Check for updates automatically" box at the bottom of the page turns it off. The online version contacts no third party.
 - Hardened Docker image (unprivileged, read-only, no capabilities), bundled fonts.
 - By design, the leaderboard trusts results reported by browsers (checked for plausibility) and the host is authoritative in online games.
 

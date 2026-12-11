@@ -21,6 +21,7 @@ The game server (`app/main.py`), the client (`app/static/`), the Docker image an
 
 - The leaderboard relies on results reported by browsers; the server only checks they are plausible (one game at a time, at most 100 points difference). A player who modifies their client can cheat on their own ranking.
 - In an online game, the host's computer simulates the game and is authoritative for guests.
+- The offline file queries `api.github.com` (latest release) when opened online, to show an update banner. No data about you is sent, nothing is replaced automatically, the response is validated and shown as plain text, and the "Check for updates automatically" box turns it off. Its CSP allows only `https://api.github.com` for connections. The online version makes no such request.
 - Online games are not end-to-end encrypted: confidentiality relies on the HTTPS of the proxy in front of the server.
 
 ## Hosting recommendations
@@ -52,6 +53,7 @@ Sont concernés : le serveur de jeu (`app/main.py`), le client (`app/static/`), 
 
 - Le classement repose sur les résultats déclarés par les navigateurs ; le serveur n'en vérifie que la vraisemblance (une partie à la fois, au plus 100 points d'écart). Un joueur qui modifie son client peut tricher sur son propre classement.
 - En partie en ligne, l'ordinateur de l'hôte simule la partie et fait autorité pour les invités.
+- Le fichier hors ligne interroge `api.github.com` (dernière version publiée) lorsqu'il est ouvert en ligne, pour afficher un bandeau de mise à jour. Aucune donnée vous concernant n'est envoyée, rien ne se remplace automatiquement, la réponse est validée et affichée en texte brut, et la case « Rechercher les mises à jour automatiquement » le désactive. Sa CSP n'autorise que `https://api.github.com` comme connexion. La version en ligne n'envoie aucune requête de ce type.
 - Les parties en ligne ne sont pas chiffrées de bout en bout : la confidentialité repose sur le HTTPS du proxy placé devant le serveur.
 
 ## Recommandations d'hébergement
