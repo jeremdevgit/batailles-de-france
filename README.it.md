@@ -64,6 +64,7 @@ Senza Docker: `pip install -r requirements.txt`, poi da `app/` esegui `uvicorn m
 
 - **Nessun account né dato personale**: un token casuale per browser; in classifica compare solo un hash.
 - Limiti lato server su dimensione e frequenza dei messaggi, connessioni, partite, giocatori e scritture in classifica; SQL parametrizzato; CSP rigorosa e intestazioni di sicurezza; il testo degli altri giocatori viene neutralizzato.
+- **File offline**: all'apertura, se sei online, chiede a GitHub (`api.github.com`) qual è l'ultima versione pubblicata e mostra un avviso con un link se è più recente. Nessun dato su di te viene inviato, nulla si sostituisce da solo e la casella «Cerca aggiornamenti automaticamente» in fondo alla pagina lo disattiva. La versione online non contatta terzi.
 - Immagine Docker irrobustita (senza privilegi, sola lettura, senza capability), font inclusi.
 - Per scelta, la classifica si fida dei risultati inviati dai browser (controllati per plausibilità) e online l'host fa fede.
 
