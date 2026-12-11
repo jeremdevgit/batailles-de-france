@@ -2,6 +2,10 @@
 // Traductions de Batailles de France (es) : le texte français sert de clé (voir langue.js).
 // Pour corriger une traduction, il suffit de modifier ce fichier.
 window.TEXTES = Object.assign(window.TEXTES || {}, { es: {
+  "Version {v} disponible": "Versión {v} disponible",
+  "Télécharger la nouvelle version": "Descargar la nueva versión",
+  "Plus tard": "Más tarde",
+  "Rechercher les mises à jour automatiquement (contacte GitHub)": "Buscar actualizaciones automáticamente (contacta con GitHub)",
   "(chantier)": "(en obras)",
   "(ennemi)": "(enemigo)",
   "(max)": "(máx.)",

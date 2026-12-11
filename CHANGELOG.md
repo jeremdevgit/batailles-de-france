@@ -1,5 +1,15 @@
 # Historique des versions
 
+## Non publié
+
+- **Avis de mise à jour du fichier hors ligne** (`maj.js`). À l'ouverture, si l'on est en ligne et si le réglage « Rechercher les mises à jour automatiquement » (en bas de page, activé par défaut, enregistré dans le navigateur) est actif, une requête vers `api.github.com/repos/jeremdevgit/batailles-de-france/releases/latest` ; si la version publiée est plus récente, un bandeau avec un lien vers la release. Rien n'est remplacé automatiquement, aucune donnée n'est envoyée, la réponse est validée et affichée en texte brut. Seule la CSP du fichier hors ligne ajoute `https://api.github.com` à `connect-src`. Textes en 8 langues, tests de comparaison de versions et d'affichage. La version en ligne, servie par le serveur du jeu, est toujours à jour au rechargement : elle ne change pas.
+- Dernière installation manuelle : les fichiers hors ligne déjà téléchargés ne contiennent pas ce système.
+
+### English
+
+- **Update notice in the offline file** (`maj.js`). On opening, if online and the "Check for updates automatically" setting (bottom of the page, on by default, stored in the browser) is on, one request to `api.github.com/repos/jeremdevgit/batailles-de-france/releases/latest`; if the published version is newer, a banner with a link to the release. Nothing is replaced automatically, no data is sent, the response is validated and shown as plain text. Only the offline file's CSP adds `https://api.github.com` to `connect-src`. Texts in 8 languages, tests for version comparison and display. The online version, served by the game server, is always current on reload and is unchanged.
+- Last manual install: offline files already downloaded do not contain this system.
+
 ## 1.1.3 — 2026-12-03 — Maintenance
 
 - Mise à jour des dépendances du serveur : `fastapi` 0.165 et `uvicorn` 0.55 ; le Dockerfile n'ignore plus les échecs de construction (PR #10). Aucune nouvelle fonctionnalité.

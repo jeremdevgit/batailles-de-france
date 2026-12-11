@@ -64,6 +64,7 @@ Ohne Docker: `pip install -r requirements.txt`, dann in `app/` `uvicorn main:app
 
 - **Kein Konto, keine persönlichen Daten**: ein zufälliges Token pro Browser; in der Rangliste erscheint nur ein Hash.
 - Serverseitige Grenzen für Nachrichtengröße und -rate, Verbindungen, Partien, Spieler und Ranglisteneinträge; parametrisiertes SQL; strenge CSP und Sicherheits-Header; Texte anderer Spieler werden entschärft.
+- **Offline-Datei**: Beim Öffnen mit Internetverbindung fragt sie bei GitHub (`api.github.com`) die zuletzt veröffentlichte Version ab und zeigt bei einer neueren Version einen Hinweis mit Link. Es werden keine Daten über Sie gesendet, nichts ersetzt sich selbst, und das Kästchen „Automatisch nach Updates suchen“ am Seitenende schaltet die Abfrage ab. Die Online-Version kontaktiert keine Dritten.
 - Gehärtetes Docker-Image (ohne Privilegien, schreibgeschützt, ohne Capabilities), mitgelieferte Schriften.
 - Bewusst vertraut die Rangliste den von Browsern gemeldeten Ergebnissen (auf Plausibilität geprüft), und online ist der Gastgeber maßgeblich.
 
